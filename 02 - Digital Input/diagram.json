@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "author": "Danis Handaru",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 87, "left": 28.2, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn1",
+      "top": 174.3,
+      "left": 330.9,
+      "rotate": 90,
+      "attrs": { "color": "red", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton-6mm",
+      "id": "btn2",
+      "top": 174.3,
+      "left": 369.3,
+      "rotate": 90,
+      "attrs": { "color": "yellow", "xray": "1" }
+    },
+    { "type": "wokwi-led", "id": "led1", "top": -22.8, "left": 80.6, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -22.8,
+      "left": 119,
+      "attrs": { "color": "yellow", "flip": "" }
+    }
+  ],
+  "connections": [
+    [ "btn2:1.r", "uno:A1", "gold", [ "v125.6", "h-9.6" ] ],
+    [ "btn1:1.r", "uno:A2", "red", [ "v106.4", "h-9.6" ] ],
+    [ "btn2:2.r", "btn1:2.r", "black", [ "v20", "h-38.8" ] ],
+    [ "btn1:2.r", "uno:GND.1", "black", [ "v20", "h-192.4" ] ],
+    [ "led1:A", "uno:13", "red", [ "v38.4", "h38.4" ] ],
+    [ "led2:A", "uno:12", "gold", [ "v28.8", "h19.2", "v48" ] ],
+    [ "led2:C", "led1:C", "black", [ "v28.8", "h-38" ] ],
+    [ "led1:C", "uno:GND.1", "black", [ "v48", "h48.4" ] ]
+  ],
+  "dependencies": {}
+}
